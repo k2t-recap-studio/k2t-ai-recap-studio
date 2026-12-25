@@ -1,0 +1,215 @@
+
+
+<!DOCTYPE html>
+
+<html lang="my">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>K2T AI Recap Studio</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{margin:0;background:#0b1020;color:#eef3ff;font-family:Arial,sans-serif;padding:20px}
+
+header{padding:15px 0;border-bottom:1px solid #293650}
+
+.logo{font-size:23px;font-weight:bold;color:#61a5ff}
+
+h1{font-size:30px;margin-bottom:5px}
+
+.sub{color:#9eacc6}
+
+.card{background:#151f34;border:1px solid #293650;border-radius:16px;padding:18px;margin:18px 0}
+
+h2{font-size:19px}
+
+input,select,textarea{width:100%;padding:13px;margin:8px 0;background:#0b1528;color:white;border:1px solid #34435e;border-radius:9px;font-size:15px}
+
+textarea{height:190px;resize:vertical}
+
+button{background:#347cff;color:white;border:0;border-radius:9px;padding:13px 17px;margin:5px 3px;font-weight:bold}
+
+.secondary{background:#293b59}
+
+video{width:100%;margin-top:15px;border-radius:10px}
+
+label{display:block;margin-top:15px;color:#c6d2e8}
+
+small{color:#9eacc6}
+
+footer{text-align:center;color:#8796af;padding:20px}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">🎬 K2T AI RECAP STUDIO</div>
+
+<small>Foreign Video → Myanmar Recap</small>
+
+</header>
+
+<h1>AI Video Recap</h1>
+
+<p class="sub">ကိုယ်ပိုင် Myanmar AI Video Workspace</p>
+
+<div class="card">
+
+<h2>📁 1. Upload Video</h2>
+
+<input type="file" id="file" accept="video/*">
+
+<div id="info"><small>Video မရွေးရသေးပါ။</small></div>
+
+<video id="preview" controls hidden></video>
+
+<label>မူရင်းဘာသာစကား</label>
+
+<select>
+
+<option>Chinese (တရုတ်)</option>
+
+<option>Japanese (ဂျပန်)</option>
+
+<option>Korean (ကိုရီးယား)</option>
+
+<option>English (အင်္ဂလိပ်)</option>
+
+</select>
+
+<label>Output Language</label>
+
+<select><option>Myanmar (မြန်မာ)</option></select>
+
+<label>Video Format</label>
+
+<select>
+
+<option>9:16 TikTok / YouTube Shorts</option>
+
+<option>16:9 YouTube</option>
+
+</select>
+
+</div>
+
+<div class="card">
+
+<h2>✍️ 2. Myanmar Recap Script</h2>
+
+<input id="project" placeholder="Project အမည်">
+
+<textarea id="script" placeholder="မြန်မာဘာသာဖြင့် Recap ဇာတ်ညွှန်းကို ဒီနေရာမှာ ရေးပါ..."></textarea>
+
+<button onclick="copyText()">📋 Copy Script</button>
+
+<button class="secondary" onclick="downloadText()">⬇ Download Script</button>
+
+<button class="secondary" onclick="clearText()">Clear</button>
+
+<p id="status"><small>Ready to edit.</small></p>
+
+</div>
+
+<div class="card">
+
+<h2>🎞️ 3. Export Settings</h2>
+
+<p>Video Ratio: 9:16</p>
+
+<p>Language: Myanmar</p>
+
+<p>Platform: TikTok / YouTube Shorts</p>
+
+<small>AI Voice နှင့် Auto Editing ကို နောက် Version တွင် ချိတ်ဆက်ပါမည်။</small>
+
+</div>
+
+<footer>
+
+K2T AI RECAP STUDIO © 2026
+
+</footer>
+
+<script>
+
+let videoURL=null;
+
+document.getElementById("file").addEventListener("change",function(){
+
+const f=this.files[0];
+
+if(!f)return;
+
+if(videoURL)URL.revokeObjectURL(videoURL);
+
+videoURL=URL.createObjectURL(f);
+
+const v=document.getElementById("preview");
+
+v.src=videoURL;
+
+v.hidden=false;
+
+document.getElementById("info").textContent=
+
+f.name+" ("+(f.size/1048576).toFixed(1)+" MB)";
+
+});
+
+function copyText(){
+
+const s=document.getElementById("script");
+
+if(!s.value.trim())return alert("စာသားအရင်ရေးပါ။");
+
+navigator.clipboard.writeText(s.value)
+
+.then(()=>document.getElementById("status").textContent="Copied!");
+
+}
+
+function downloadText(){
+
+const s=document.getElementById("script").value;
+
+if(!s.trim())return alert("စာသားအရင်ရေးပါ။");
+
+const blob=new Blob([s],{type:"text/plain;charset=utf-8"});
+
+const a=document.createElement("a");
+
+a.href=URL.createObjectURL(blob);
+
+a.download=(document.getElementById("project").value||"recap")+".txt";
+
+a.click();
+
+URL.revokeObjectURL(a.href);
+
+}
+
+function clearText(){
+
+document.getElementById("script").value="";
+
+document.getElementById("status").textContent="Cleared";
+
+}
+
+</script>
+
+</body>
+
+</html>
